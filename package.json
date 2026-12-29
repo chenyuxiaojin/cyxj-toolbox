@@ -2,7 +2,7 @@
   "name": "chen-tools",
   "displayName": "小陈工具箱",
   "description": "审片(带帧号,能放 H.265 成片)+ 审片台(选一段写意见,直接交给 AI 改)+ 稿子字数和念稿时长 + AI 回复阅读页",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "xiaochen",
   "private": true,
   "engines": { "vscode": "^1.90.0" },
@@ -46,11 +46,13 @@
           "description": "念稿语速(字/分钟),用来估算稿子要念多久"
         },
         "chenTools.ffmpegPath": {
+          "scope": "machine",
           "type": "string",
           "default": "",
           "description": "ffmpeg 的位置。留空自动找(/opt/homebrew/bin、/usr/local/bin)"
         },
         "chenTools.ffprobePath": {
+          "scope": "machine",
           "type": "string",
           "default": "",
           "description": "ffprobe 的位置。留空自动找"
