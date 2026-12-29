@@ -94,3 +94,7 @@
 | `src/aiSources.js` | 读四家 AI 的对话原文、算链接该跳到哪(不依赖 VS Code,能单独用 node 核对) |
 | `src/aiReply.js` | AI 回复阅读页的后台:盯着对话记录有没有更新,排版后送给界面 |
 | `media/reply.js`、`media/reply.css` | AI 回复阅读页的界面 |
+
+## 许可
+
+[PolyForm Noncommercial 1.0.0](LICENSE)。个人、学习等非商业用途随便用、随便改；商用请先联系作者。
