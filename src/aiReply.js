@@ -4,6 +4,8 @@ const vscode = require('vscode');
 const fs = require('fs');
 const crypto = require('crypto');
 const { listCandidates, parse, resolveLink, protectFileLinks } = require('./aiSources');
+// 排版用自带的 markdown-it。原来借 VS Code 自带的 Markdown 组件,它有一次启动卡住、永远不答复,这一页就一直全白(2026-12-29)
+const md = require('./vendor/markdown-it.min.js')({ html: true, linkify: true });
 
 const VIEW_TYPE = 'chenTools.aiReply';
 const POLL_MS = 1500;
@@ -36,13 +38,7 @@ async function pickLatest(folders) {
   return null;
 }
 
-async function render(parts) {
-  const blocks = [];
-  for (const part of parts) {
-    blocks.push(await vscode.commands.executeCommand('markdown.api.render', protectFileLinks(part)));
-  }
-  return blocks.join('\n<hr class="part">\n');
-}
+const render = (parts) => parts.map((part) => md.render(protectFileLinks(part))).join('\n<hr class="part">\n');
 
 async function tick(force) {
   if (!panel || busy || (!panel.visible && !force)) return;
@@ -87,7 +83,7 @@ async function tick(force) {
       ai: cand.ai,
       time: new Date(cand.mtimeMs).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false }),
       user: turn.user,
-      html: await render(turn.parts),
+      html: render(turn.parts),
       position: `${index + 1} / ${count}`,
       hasPrev: index > 0,
       hasNext: index < count - 1,
@@ -95,6 +91,8 @@ async function tick(force) {
     });
   } catch (err) {
     console.error('[小陈工具箱] AI 回复:', err);
+    lastKey = ''; // 下一次再试,别停在白页上
+    panel?.webview.postMessage({ type: 'empty', filter, text: `这条回复显示不出来:${err.message || err}` });
   } finally {
     busy = false;
   }
