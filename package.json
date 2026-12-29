@@ -1,0 +1,61 @@
+{
+  "name": "chen-tools",
+  "displayName": "小陈工具箱",
+  "description": "审片(带帧号,能放 H.265 成片)+ 审片台(选一段写意见,直接交给 AI 改)+ 稿子字数和念稿时长 + AI 回复阅读页",
+  "version": "0.5.0",
+  "publisher": "xiaochen",
+  "private": true,
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished", "onWebviewPanel:chenTools.aiReply"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "chenTools.openReviewDesk",
+        "title": "打开审片台",
+        "category": "小陈工具箱"
+      },
+      {
+        "command": "chenTools.openAiReply",
+        "title": "打开 AI 回复阅读页",
+        "category": "小陈工具箱"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "chenTools.videoReview",
+        "displayName": "审片",
+        "selector": [
+          { "filenamePattern": "*.{mp4,mov,m4v,mkv,MP4,MOV,M4V,MKV}" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "小陈工具箱",
+      "properties": {
+        "chenTools.keepTabsPerKind": {
+          "type": "number",
+          "default": 1,
+          "description": "图片、视频、文字稿标签每类留几个,更早的自动关掉(只关标签,文件不动)。填 0 = 不自动关"
+        },
+        "chenTools.wordsPerMinute": {
+          "type": "number",
+          "default": 300,
+          "description": "念稿语速(字/分钟),用来估算稿子要念多久"
+        },
+        "chenTools.ffmpegPath": {
+          "type": "string",
+          "default": "",
+          "description": "ffmpeg 的位置。留空自动找(/opt/homebrew/bin、/usr/local/bin)"
+        },
+        "chenTools.ffprobePath": {
+          "type": "string",
+          "default": "",
+          "description": "ffprobe 的位置。留空自动找"
+        }
+      }
+    }
+  }
+}
