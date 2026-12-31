@@ -15,6 +15,8 @@ const desks = new Map(); // 工程目录 -> { root, port, panel, waking }
 
 const real = (p) => { try { return fs.realpathSync(p); } catch { return p; } };
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
+// 标签很窄,日期开头会把后面全挤掉:去掉日期,沙盒只写沙盒名
+const label = (root) => { const [film, box] = path.basename(root).replace(/^\d{4}-\d\d-\d\d-?/, '').split('.沙盒.'); return box || film || path.basename(root); };
 const deskFile = (root, name) => path.join(root, 'out/qa/审片', name);
 
 // 走登录 shell,才找得到 node、ffmpeg 和 review 这几个命令
@@ -58,7 +60,7 @@ async function load(desk) {
     desk.panel.webview.html = page
       .replace('<head>', () => `<head><meta http-equiv="Content-Security-Policy" content="${csp}"><script nonce="${nonce}">window.__HOST=${JSON.stringify({ base })}</script>`)
       .replace(/<script>/g, () => `<script nonce="${nonce}">`);
-    desk.panel.title = `审片 · ${path.basename(desk.root)}`;
+    desk.panel.title = `审片 · ${label(desk.root)}`;
   } catch (err) {
     vscode.window.showErrorMessage(`审片台打不开:${err.message || err}`);
   }
@@ -74,7 +76,7 @@ async function open(root, port, focus) {
   panel.onDidDispose(() => desks.delete(root));
   panel.webview.onDidReceiveMessage(async (m) => {
     if (m.type === 'reload') return load(desk);
-    if (m.type === 'news') { panel.title = '● 新版好了'; return; }
+    if (m.type === 'news') { panel.title = `● 新版 · ${label(root)}`; return; }
     if (m.type !== 'api' || !API.has(m.path)) return;
     let reply;
     try { reply = { ask: m.ask, data: await (await talk(desk, m.path, m.body)).json() }; } catch (err) { reply = { ask: m.ask, error: String(err.message || err) }; }

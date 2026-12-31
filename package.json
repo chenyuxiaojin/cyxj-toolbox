@@ -2,7 +2,7 @@
   "name": "chen-tools",
   "displayName": "小陈工具箱",
   "description": "审片(带帧号,能放 H.265 成片)+ 审片台(选一段写意见,直接交给 AI 改)+ 稿子字数和念稿时长 + AI 回复阅读页",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "publisher": "xiaochen",
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
